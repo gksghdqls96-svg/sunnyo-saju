@@ -246,21 +246,15 @@ async function getSaju() {
 4. 마지막은 "더 깊은 운명과 액운을 피할 비법을 알고 싶다면 복채를 올려라."라는 느낌으로 마무리하라.`;
 
     try {
-        const response = await fetch("https://api.openai.com/v1/chat/completions", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": "Bearer " + OPENAI_API_KEY
-            },
-            body: JSON.stringify({
-                model: "gpt-4o-mini",
-                messages: [
-                    { role: "system", content: systemPrompt },
-                    { role: "user", content: "내 사주판을 읽어라." }
-                ],
-                temperature: 0.8
-            })
-        });
+        const response = await fetch('/api/saju', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    prompt: promptText
+  })
+});
 
         const data = await response.json();
         
